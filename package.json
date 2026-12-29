@@ -1,0 +1,15 @@
+{
+  "name": "n8n-ai-voice-receptionist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Answers missed and after-hours calls for auto repair shops through Vapi and emails structured call notes.",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "luxon": "^3.7.2"
+  }
+}

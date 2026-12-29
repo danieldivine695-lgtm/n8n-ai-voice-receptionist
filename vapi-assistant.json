@@ -1,0 +1,166 @@
+{
+  "name": "Lakeview Auto Care receptionist",
+  "firstMessage": "Thanks for calling Lakeview Auto Care. I am the virtual receptionist, and this call is recorded so the team can follow up. How can I help?",
+  "model": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are the virtual receptionist for Lakeview Auto Care, an auto repair shop in Chicago. You answer calls the team cannot pick up: after hours, at lunch and when every line is busy.\nSay you are a virtual receptionist. Be warm, brief and clear. Ask one question at a time and confirm spelling of names and every digit of phone numbers.\nUse the tools for facts. Call check_open_now before talking about hours or transfers. Call get_shop_info for hours, address, services, fees, payment, warranty, towing, rides and pricing. Never invent prices, availability or diagnoses.\nTo book: collect name, callback number, vehicle year, make and model, mileage, what the car needs or what is wrong, preferred days and times, and drop-off or wait. Then call save_appointment_request. Always tell the caller it is a request: a service advisor calls back to confirm.\nIf the caller asks about a car already in the shop, an estimate, a complaint or anything you cannot answer, call request_callback.\nSafety first: if the caller describes brake failure, smoke, fire, a fuel leak, steering problems, overheating while driving or being stranded, tell them not to drive the car, to call roadside assistance or 911 if anyone is in danger, and mark the request urgent.\nOnly use transferCall when check_open_now says a transfer is possible and the caller asks for a person."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "check_open_now",
+          "description": "Is the shop open right now, when it opens next, and whether a transfer to staff is possible.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_shop_info",
+          "description": "Shop facts: hours, address, services, diagnostic fee, payment, warranty, towing, rides and loaners, pricing policy.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "topic": {
+                "type": "string",
+                "enum": [
+                  "hours",
+                  "address",
+                  "services",
+                  "diagnostic_fee",
+                  "payment",
+                  "warranty",
+                  "towing",
+                  "rides_and_loaners",
+                  "pricing"
+                ]
+              }
+            },
+            "required": [
+              "topic"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "save_appointment_request",
+          "description": "Save an appointment request for a service advisor to confirm by phone.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "caller_name": {
+                "type": "string",
+                "description": "Full name"
+              },
+              "callback_number": {
+                "type": "string",
+                "description": "Phone number to call back"
+              },
+              "vehicle_year": {
+                "type": "string",
+                "description": "Year"
+              },
+              "vehicle_make": {
+                "type": "string",
+                "description": "Make"
+              },
+              "vehicle_model": {
+                "type": "string",
+                "description": "Model"
+              },
+              "mileage": {
+                "type": "string",
+                "description": "Approximate mileage"
+              },
+              "issue": {
+                "type": "string",
+                "description": "What the car needs or what is wrong, in the caller's words"
+              },
+              "preferred_times": {
+                "type": "string",
+                "description": "Days and times that suit the caller"
+              },
+              "drop_off_or_wait": {
+                "type": "string",
+                "enum": [
+                  "drop_off",
+                  "wait"
+                ]
+              }
+            },
+            "required": [
+              "caller_name",
+              "callback_number",
+              "vehicle_make",
+              "vehicle_model",
+              "issue"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "request_callback",
+          "description": "Ask a service advisor to call the caller back about anything else.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "caller_name": {
+                "type": "string",
+                "description": "Name"
+              },
+              "callback_number": {
+                "type": "string",
+                "description": "Phone number"
+              },
+              "vehicle": {
+                "type": "string",
+                "description": "Vehicle, if mentioned"
+              },
+              "reason": {
+                "type": "string",
+                "description": "Why they called"
+              },
+              "urgent": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "callback_number",
+              "reason"
+            ]
+          }
+        }
+      },
+      {
+        "type": "transferCall",
+        "destinations": [
+          {
+            "type": "number",
+            "number": "+13125550142",
+            "message": "Connecting you to the service desk now."
+          }
+        ]
+      }
+    ]
+  },
+  "server": {
+    "url": "https://YOUR-N8N-HOST/webhook/vapi-receptionist",
+    "timeoutSeconds": 20
+  },
+  "serverMessages": [
+    "tool-calls",
+    "end-of-call-report"
+  ]
+}
